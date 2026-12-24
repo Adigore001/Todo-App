@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 from database.connection import engine,Base
+import os
 from models.User import User
 from models.Task import Tasks
 from routes.auth import authRouter
@@ -17,7 +18,7 @@ app.add_middleware(
     session_cookie="session",
     max_age=3600 * 24,  # 1 day in seconds [0.7.4]
     same_site="lax",    # Use "none" + https_only=True if frontend/backend are on different domains in production
-    https_only=False,   # Set to True in production (requires HTTPS) [0.7.4]
+    https_only=bool(os.getenv("RENDER"))   # Set to True in production (requires HTTPS) [0.7.4]
 )
 
 app.add_middleware(
