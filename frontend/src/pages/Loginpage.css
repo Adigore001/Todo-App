@@ -1,0 +1,15 @@
+.auth-brand-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-lg);
+  margin-block-end: var(--space-1);
+}
+
+.auth-brand-mark svg {
+  width: 22px;
+  height: 22px;
+}
+
+.login-form {
+  margin-block-start: var(--space-1);
+}
